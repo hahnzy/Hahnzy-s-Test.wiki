@@ -19,3 +19,28 @@
 +[latest]: /v3/repos/releases/#get-the-latest-release
 +[by-tag]: /v3/repos/releases/#get-a-release-by-tag-name
 +[contact]: https://github.com/contact?form[subject]=New+Releases+API+methods
+<%= headers 200 %>
+<%= json :release %>
++## Get the latest release
++
++View the latest published release for the repository.
++
++ GET /repos/:owner/:repo/releases/latest
++
++### Response
++
++<%= headers 200 %>
++<%= json :release %>
++
++## Get a release by tag name
++
++Get a release with the specified tag. Users must have push access to the repository to view draft releases.
++
++ GET /repos/:owner/:repo/releases/tags/:tag
++
++### Response
++
++<%= headers 200 %>
++<%= json :release %>
++
+## Create a release
