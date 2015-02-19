@@ -1,46 +1,87 @@
-+---
-+kind: change
-+title: New Releases API methods
-+created_at: 2015-02-18
-+author_name: pengwynn
++title: LDAP
 +---
 +
-+We've added two new methods to the [Releases API][]. You can now get the [latest published release][latest] for a repository.
++# LDAP
 +
-+ GET /repos/:owner/:repo/releases/latest
++* TOC
++{:toc}
 +
-+You can also get a [release by tag name][by-tag].
++You can use the LDAP API to update account relationships between a GitHub Enterprise user and its linked LDAP entry or queue a new synchronization.
 +
-+ GET /repos/:owner/:repo/releases/tags/:tag
++With the LDAP mapping endpoints, you're able to update the Distinguished Name (DN) that a user maps to. Note that the LDAP sync endpoints are only effective if your GitHub Enterprise appliance has [LDAP Sync enabled](https://help.github.com/enterprise/2.1/admin/guides/user-management/using-ldap).
 +
-+If you have any questions or feedback, please [get in touch][contact].
++## Update LDAP mapping for a user
 +
-+[Releases API]: /v3/repos/releases/
-+[latest]: /v3/repos/releases/#get-the-latest-release
-+[by-tag]: /v3/repos/releases/#get-a-release-by-tag-name
-+[contact]: https://github.com/contact?form[subject]=New+Releases+API+methods
-<%= headers 200 %>
-<%= json :release %>
-+## Get the latest release
++ PATCH /admin/ldap/user/:username/mapping
 +
-+View the latest published release for the repository.
++### Body parameters
 +
-+ GET /repos/:owner/:repo/releases/latest
++Pass a JSON payload with the new LDAP Distinguished Name.
++
++#### Example
++
++ #!javascript
++ {
++ "uid": "asdf",
++ "ou": "users",
++ "dc": "github",
++ "dc": "com"
++ }
 +
 +### Response
 +
 +<%= headers 200 %>
-+<%= json :release %>
++<%= json :ldap_user_update %>
 +
-+## Get a release by tag name
++## Sync LDAP mapping for a user
 +
-+Get a release with the specified tag. Users must have push access to the repository to view draft releases.
++{{#tip}}
 +
-+ GET /repos/:owner/:repo/releases/tags/:tag
++Note that this API call does not automatically initiate an LDAP sync. Rather, if a `201` is returned, the sync job is queued successfully, and is performed when the instance is ready.
++
++{{/tip}}
++
++ POST /admin/ldap/user/:username/sync
++
++### Response
++
++<%= headers 201 %>
++<%= json :ldap_sync_confirm %>
++
++## Update LDAP mapping for a team
++
++ PATCH /admin/ldap/teams/:team_id/mapping
++
++### Body parameters
++
++Pass a JSON payload with the new LDAP Distinguished Name.
++
++#### Example
++
++ #!javascript
++ {
++ "cn": "Enterprise Ops",
++ "ou": "teams",
++ "dc": "github",
++ "dc": "co"
++ }
 +
 +### Response
 +
 +<%= headers 200 %>
-+<%= json :release %>
++<%= json :ldap_team_update %>
 +
-## Create a release
++## Sync LDAP mapping for a team
++
++{{#tip}}
++
++Note that this API call does not automatically initiate an LDAP sync. Rather, if a `201` is returned, the sync job is queued successfully, and is performed when the instance is ready.
++
++{{/tip}}
++
++ POST /admin/ldap/user/:teamname/sync
++
++### Response
++
++<%= headers 201 %>
++<%= json :ldap_sync_confirm %>
